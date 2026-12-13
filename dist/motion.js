@@ -30,6 +30,12 @@ const context = canvas.getContext('2d');
 const poses = new Array(6);
 const poseRequests = new Array(poses.length);
 const lastPose = poses.length - 1;
+const atlasColumns = 4;
+const atlasRows = 4;
+const frameWidth = 512;
+const frameHeight = 576;
+let atlasRequest;
+let motionAtlas;
 let ready = false;
 let initialized = false;
 let loadVersion = 0;
@@ -101,10 +107,12 @@ function render() {
   const distance = Math.max(1, track.offsetHeight - scene.offsetHeight);
   const stickyTop = scrolling ? Number.parseFloat(getComputedStyle(scene).top) : 0;
   const progress = scrolling ? clamp((stickyTop - track.getBoundingClientRect().top) / distance) : 1;
-  const position = clamp(progress / .54) * lastPose;
+  const finalFrame = motionAtlas ? atlasColumns * atlasRows + 1 : lastPose;
+  const position = clamp(progress / .54) * finalFrame;
   const next = Math.floor(position);
   // Keep the current pose through tiny reverse movements at a scroll boundary.
-  const frame = previewPose ?? (lastFrame > next && lastFrame - position < .04 ? lastFrame : next);
+  const stableFrame = lastFrame > next && lastFrame - position < .04 ? lastFrame : next;
+  const frame = previewPose === null ? stableFrame : previewPose === lastPose ? finalFrame : 0;
   if (frame !== lastFrame) {
     const pixelWidth = Math.round(width * pixelRatio);
     const pixelHeight = Math.round(height * pixelRatio);
@@ -114,7 +122,15 @@ function render() {
     context.clearRect(0, 0, pixelWidth, pixelHeight);
     context.save();
     context.scale(pixelWidth / width, pixelHeight / height);
-    context.drawImage(poses[frame], art.x, art.y, art.width, art.height);
+    if (motionAtlas && frame > 0 && frame < finalFrame) {
+      const tile = frame - 1;
+      const x = (tile % atlasColumns) * frameWidth;
+      const y = Math.floor(tile / atlasColumns) * frameHeight;
+      context.drawImage(motionAtlas, x, y, frameWidth, frameHeight, art.x, art.y, art.width, art.height);
+    } else {
+      const pose = frame === finalFrame ? lastPose : frame;
+      context.drawImage(poses[pose], art.x, art.y, art.width, art.height);
+    }
     context.restore();
     scene.dataset.motionFrame = String(frame);
     lastFrame = frame;
@@ -142,6 +158,18 @@ function loadPose(index) {
   return poseRequests[index];
 }
 
+function loadMotionAtlas() {
+  if (!atlasRequest) {
+    const image = new Image();
+    image.src = 'assets/girl-poses/inbetweens.webp';
+    atlasRequest = image.decode().then(() => image).catch(() => {
+      atlasRequest = undefined;
+      return null;
+    });
+  }
+  return atlasRequest;
+}
+
 async function loadPoses() {
   const version = ++loadVersion;
   const reduced = reduceMotion.matches;
@@ -158,7 +186,10 @@ async function loadPoses() {
         ready = true;
         resize();
       }
-      await Promise.all(Array.from(poses.keys(), loadPose));
+      const [atlas] = await Promise.all([loadMotionAtlas(), loadPose(0), loadPose(lastPose)]);
+      if (!atlas) await Promise.all(Array.from(poses.keys(), loadPose));
+      if (version !== loadVersion) return;
+      motionAtlas = atlas;
     }
     if (version !== loadVersion) return;
 
