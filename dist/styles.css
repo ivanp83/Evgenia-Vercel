@@ -124,6 +124,17 @@ h2 {
   transform: translateY(-2px);
 }
 
+.booking-button {
+  gap: 9px;
+  margin-top: 24px;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+}
+
+.booking-button:hover { background: rgba(82, 97, 67, .08); }
+.booking-button img { display: block; flex: none; }
+
 .faq {
   padding-block: 60px;
   background: #fff;
@@ -181,6 +192,18 @@ h2 {
   font-size: 14px;
   line-height: 1.5;
 }
+
+.footer-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--olive);
+}
+
+.footer-contacts li { white-space: nowrap; }
 
 @media (max-width: 700px) {
   .hero-inner { padding-bottom: 46px; }

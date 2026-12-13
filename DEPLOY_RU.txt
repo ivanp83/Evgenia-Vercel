@@ -15,6 +15,8 @@ Vercel прочитает из vercel.json команду сборки и пап
 robots.txt и sitemap.xml. Если подключаете свой домен, укажите его полный
 HTTPS-адрес в переменной SITE_URL для Production и повторите деплой.
 
+Демонстрационные контакты и ссылка на Telegram находятся в dist/index.html.
+
 ЛОКАЛЬНАЯ ПРОВЕРКА
 
   npm run check
