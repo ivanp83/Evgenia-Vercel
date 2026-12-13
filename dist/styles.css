@@ -123,11 +123,11 @@ h2 {
   gap: 9px;
   margin-top: 24px;
   border-radius: 999px;
-  border-color: #986438;
-  background: #986438;
+  border-color: #b74b17;
+  background: #b74b17;
 }
 
-.booking-button:hover { background: #80512e; }
+.booking-button:hover { background: #9e3d12; }
 .booking-button img { display: block; flex: none; }
 
 .faq {

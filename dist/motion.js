@@ -78,9 +78,9 @@ function resize() {
   const faceGap = mobileScene.matches ? 15 : 8;
   const centerY = Math.max(radius + chipRadius + 8, art.y + 70 / 576 * art.height + radius - chipRadius - faceGap);
   stage.style.setProperty('--orbit-center-y',`${centerY}px`);
-  chairImage.style.left=`${art.x+150/512*art.width}px`;
-  chairImage.style.top=`${art.y+230/576*art.height}px`;
-  chairImage.style.width=`${210/512*art.width}px`;
+  chairImage.style.left=`${art.x+133/512*art.width}px`;
+  chairImage.style.top=`${art.y+212/576*art.height}px`;
+  chairImage.style.width=`${242/512*art.width}px`;
   chairImage.style.height=`${270/576*art.height}px`;
   lastFrame=-1;
   schedule();
@@ -101,7 +101,7 @@ function render() {
   const distance = Math.max(1, track.offsetHeight - scene.offsetHeight);
   const stickyTop = scrolling ? Number.parseFloat(getComputedStyle(scene).top) : 0;
   const progress = scrolling ? clamp((stickyTop - track.getBoundingClientRect().top) / distance) : 1;
-  const position = clamp(progress / .66) * lastPose;
+  const position = clamp(progress / .54) * lastPose;
   const next = Math.floor(position);
   // Keep the current pose through tiny reverse movements at a scroll boundary.
   const frame = previewPose ?? (lastFrame > next && lastFrame - position < .04 ? lastFrame : next);
@@ -121,7 +121,7 @@ function render() {
     scene.classList.remove('is-static');
     scene.classList.add('canvas-ready');
   }
-  setSettled(previewPose === null && progress >= .72);
+  setSettled(previewPose === null && progress >= .62);
 }
 
 function schedule() {
@@ -172,7 +172,7 @@ async function loadPoses() {
     resize();
   } catch {
     if (version !== loadVersion) return;
-    // Keep the original portrait and all service buttons usable on a failed load.
+    // Show the seated portrait and keep all service buttons usable on a failed load.
     previewPose = null;
     ready = false;
     track.classList.remove('motion-enabled');
