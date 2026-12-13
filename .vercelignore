@@ -1,0 +1,5 @@
+build/
+.build-*/
+motion/
+references/
+TECHNICAL_SPEC_RU.txt

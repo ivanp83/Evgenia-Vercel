@@ -1,0 +1,27 @@
+ПУБЛИКАЦИЯ НА VERCEL
+
+Откройте терминал в папке Evgenia-Vercel, где лежат package.json и vercel.json.
+На компьютере с Node.js выполните:
+
+  npm run deploy
+
+При первом запуске Vercel CLI предложит войти в аккаунт и выбрать или создать
+проект. После публикации CLI покажет ссылку.
+
+При импорте из Git укажите папку с vercel.json как корень проекта.
+Vercel прочитает из vercel.json команду сборки и папку публикации.
+
+Сборка использует адрес проекта Vercel для canonical, карточки Open Graph,
+robots.txt и sitemap.xml. Если подключаете свой домен, укажите его полный
+HTTPS-адрес в переменной SITE_URL для Production и повторите деплой.
+
+ЛОКАЛЬНАЯ ПРОВЕРКА
+
+  npm run check
+  npm run build
+  npm run preview
+
+Откройте http://127.0.0.1:4173/.
+
+Справка Vercel:
+https://vercel.com/docs/cli/deploy

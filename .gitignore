@@ -1,0 +1,6 @@
+.sites-runtime/
+node_modules/
+build/
+.build-*/
+.vercel/
+*.tar.gz

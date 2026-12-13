@@ -1,0 +1,13 @@
+{
+  "name": "evgenia-care-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "check": "node --check dist/motion.js && node --check build.mjs && node --check server.mjs",
+    "build": "node build.mjs",
+    "preview": "node server.mjs --build",
+    "deploy": "npx --yes vercel --prod"
+  }
+}
