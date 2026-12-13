@@ -33,7 +33,7 @@ html {
 body {
   margin: 0;
   font-size: var(--type-body);
-  line-height: 1.6;
+  line-height: 1.2;
   letter-spacing: -.015em;
 }
 
@@ -72,13 +72,11 @@ h1, h2 {
 
 h1 {
   font-size: var(--type-h1);
-  line-height: 1.15;
   text-wrap: balance;
 }
 
 h2 {
   font-size: var(--type-h2);
-  line-height: 1.3;
   text-align: center;
 }
 
@@ -93,7 +91,6 @@ h2 {
 .hero-profession {
   margin: 8px auto 0;
   font-size: 1.125rem;
-  line-height: 1.35;
 }
 
 .hero-copy { margin-top: 24px; }
@@ -101,7 +98,6 @@ h2 {
 .hero-description {
   max-width: 560px;
   margin: 0 auto;
-  line-height: 1.7;
 }
 
 .portrait img { display: block; }
@@ -128,11 +124,11 @@ h2 {
   gap: 9px;
   margin-top: 24px;
   border-radius: 999px;
-  background: transparent;
-  color: var(--ink);
+  border-color: #986438;
+  background: #986438;
 }
 
-.booking-button:hover { background: rgba(82, 97, 67, .08); }
+.booking-button:hover { background: #80512e; }
 .booking-button img { display: block; flex: none; }
 
 .faq {
@@ -152,7 +148,6 @@ h2 {
   padding: 10px 0;
   list-style: none;
   font-size: var(--type-question);
-  line-height: 1.5;
   letter-spacing: -.025em;
 }
 
@@ -184,13 +179,11 @@ h2 {
 .faq-answer p {
   margin: 0;
   color: #606a57;
-  line-height: 1.45;
 }
 
 .footer .container {
   padding-block: 24px;
   font-size: 14px;
-  line-height: 1.5;
 }
 
 .footer-contacts {

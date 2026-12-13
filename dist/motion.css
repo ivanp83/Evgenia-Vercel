@@ -35,7 +35,6 @@
   font-family: Manrope, Arial, sans-serif;
   font-size: 14px;
   font-weight: 400;
-  line-height: 1.35;
   letter-spacing: -.25px;
   text-align: center;
   text-wrap: balance;
@@ -51,8 +50,8 @@
 .service-chip:focus-visible{outline:2px solid #6f805e;outline-offset:5px}
 .service-dialog{width:min(460px,calc(100% - 40px));padding:46px 36px 34px;border:1px solid rgba(255,255,255,.75);border-radius:24px;background:rgba(246,247,240,.97);color:var(--ink);box-shadow:0 30px 100px rgba(37,44,36,.12);text-align:left}
 .service-dialog::backdrop{background:rgba(37,44,36,.24);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
-.service-dialog h2{text-align:left;font-size:1.25rem;line-height:1.25;letter-spacing:-.6px;padding-right:10px}
-.service-dialog-description{font-size:var(--type-body);line-height:1.45;color:#606a57;margin:16px 0 22px}
+.service-dialog h2{text-align:left;font-size:1.25rem;letter-spacing:-.6px;padding-right:10px}
+.service-dialog-description{font-size:var(--type-body);color:#606a57;margin:16px 0 22px}
 .dialog-close{position:absolute;right:13px;top:10px;width:38px;height:38px;display:grid;place-items:center;padding:0;border:0;background:transparent;cursor:pointer}
 .dialog-close .plus{transform:rotate(45deg)}
 .dialog-close .plus::before,.dialog-close .plus::after{left:8.4px;width:11.2px}
